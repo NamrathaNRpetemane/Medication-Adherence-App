@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Medication Schedule{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+        <h2 class="h4 mb-0"><i class="bi bi-journal-plus"></i> Add New Medication Schedule</h2>
+    </div>
+    <div class="card-body">
+        <form action="{{ url_for('add_medication') }}" method="POST">
+            <!-- Patient Information -->
+            <div class="mb-3">
+                <label for="patient_name" class="form-label">Patient Name</label>
+                <input type="text" class="form-control" id="patient_name" name="patient_name" placeholder="e.g., John Doe" required>
+                <div class="form-text">Enter a new name to create a new patient, or an existing name to add a new medication for them.</div>
+            </div>
+
+            <!-- Medication Details -->
+            <div class="mb-3">
+                <label for="medication_name" class="form-label">Medication Name</label>
+                <input type="text" class="form-control" id="medication_name" name="medication_name" placeholder="e.g., Paracetamol" required>
+            </div>
+
+            <div class="mb-4">
+                <label for="dosage" class="form-label">Dosage Instructions</label>
+                <input type="text" class="form-control" id="dosage" name="dosage" placeholder="e.g., 500mg, one tablet" required>
+            </div>
+
+            <!-- Reminder Times -->
+            <div id="reminder-times-container">
+                <label class="form-label">Reminder Times</label>
+                <div class="input-group mb-2">
+                    <span class="input-group-text"><i class="bi bi-clock"></i></span>
+                    <input type="time" class="form-control" name="reminder_times" required>
+                    <button type="button" class="btn btn-danger" onclick="removeTimeField(this)" disabled>
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </div>
+            </div>
+
+            <button type="button" class="btn btn-outline-secondary btn-sm" onclick="addTimeField()">
+                <i class="bi bi-plus-lg"></i> Add Another Time
+            </button>
+
+            <hr>
+
+            <button type="submit" class="btn btn-primary w-100">
+                <i class="bi bi-save"></i> Save Schedule
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    function addTimeField() {
+        const container = document.getElementById('reminder-times-container');
+        const newTimeField = document.createElement('div');
+        newTimeField.classList.add('input-group', 'mb-2');
+        newTimeField.innerHTML = `
+            <span class="input-group-text"><i class="bi bi-clock"></i></span>
+            <input type="time" class="form-control" name="reminder_times" required>
+            <button type="button" class="btn btn-danger" onclick="removeTimeField(this)">
+                <i class="bi bi-trash"></i>
+            </button>
+        `;
+        container.appendChild(newTimeField);
+        updateRemoveButtons();
+    }
+
+    function removeTimeField(button) {
+        button.parentElement.remove();
+        updateRemoveButtons();
+    }
+    
+    function updateRemoveButtons() {
+        const container = document.getElementById('reminder-times-container');
+        const timeFields = container.getElementsByClassName('input-group');
+        if (timeFields.length <= 1) {
+            // Disable the first remove button if it's the only one left
+            const firstRemoveButton = timeFields[0].querySelector('button');
+            if(firstRemoveButton) firstRemoveButton.disabled = true;
+        } else {
+            // Enable all remove buttons if there are more than one
+            for (let field of timeFields) {
+                const button = field.querySelector('button');
+                if(button) button.disabled = false;
+            }
+        }
+    }
+    
+    // Initial check on page load
+    document.addEventListener('DOMContentLoaded', updateRemoveButtons);
+</script>
+{% endblock %}

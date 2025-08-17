@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Welcome - Med Adherence{% endblock %}
+
+{% block content %}
+<div class="p-5 mb-4 bg-white rounded-3 shadow-sm text-center">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold">Welcome to the Medication Adherence App</h1>
+        <p class="fs-4 col-md-8 mx-auto">
+            Your simple solution to track medication schedules for patients, ensuring they stay on track with their health journey.
+        </p>
+        <a href="{{ url_for('add_medication') }}" class="btn btn-primary btn-lg mt-3">
+            <i class="bi bi-plus-circle"></i> Add a New Schedule
+        </a>
+        <a href="{{ url_for('patients') }}" class="btn btn-outline-secondary btn-lg mt-3">
+            <i class="bi bi-people"></i> View All Patients
+        </a>
+    </div>
+</div>
+
+<div class="row align-items-md-stretch">
+    <div class="col-md-6 mb-4">
+        <div class="h-100 p-5 text-white bg-primary rounded-3 shadow">
+            <h2>Track Schedules</h2>
+            <p>Easily add patients, medications, and multiple daily reminders. Keep everything organized in one place.</p>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="h-100 p-5 bg-white border rounded-3 shadow">
+            <h2>Monitor Adherence</h2>
+            <p>Mark doses as "Taken" or "Missed" with a single click and view a detailed adherence history for each patient.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
